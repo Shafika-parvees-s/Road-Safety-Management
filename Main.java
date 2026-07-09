@@ -1,15 +1,10 @@
 import java.util.*;
-
 public class RoadSafetyManagement {
-
     static Scanner sc = new Scanner(System.in);
-
-    // ArrayLists to store data
     static ArrayList<Driver> drivers = new ArrayList<>();
     static ArrayList<Vehicle> vehicles = new ArrayList<>();
     static ArrayList<Violation> violations = new ArrayList<>();
     static ArrayList<Accident> accidents = new ArrayList<>();
-
     // ---------------- DRIVER CLASS ----------------
     static class Driver {
         int id;
@@ -17,7 +12,6 @@ public class RoadSafetyManagement {
         int age;
         String license;
         String phone;
-
         Driver(int id, String name, int age, String license, String phone) {
             this.id = id;
             this.name = name;
@@ -25,7 +19,6 @@ public class RoadSafetyManagement {
             this.license = license;
             this.phone = phone;
         }
-
         void display() {
             System.out.println("--------------------------------");
             System.out.println("Driver ID   : " + id);
@@ -35,19 +28,16 @@ public class RoadSafetyManagement {
             System.out.println("Phone       : " + phone);
         }
     }
-
     // ---------------- VEHICLE CLASS ----------------
     static class Vehicle {
         String vehicleNo;
         String owner;
         String model;
-
         Vehicle(String vehicleNo, String owner, String model) {
             this.vehicleNo = vehicleNo;
             this.owner = owner;
             this.model = model;
         }
-
         void display() {
             System.out.println("--------------------------------");
             System.out.println("Vehicle No : " + vehicleNo);
@@ -55,21 +45,18 @@ public class RoadSafetyManagement {
             System.out.println("Model      : " + model);
         }
     }
-
     // ---------------- VIOLATION CLASS ----------------
     static class Violation {
         int violationId;
         int driverId;
         String type;
         double fine;
-
         Violation(int violationId, int driverId, String type, double fine) {
             this.violationId = violationId;
             this.driverId = driverId;
             this.type = type;
             this.fine = fine;
         }
-
         void display() {
             System.out.println("--------------------------------");
             System.out.println("Violation ID : " + violationId);
@@ -78,21 +65,18 @@ public class RoadSafetyManagement {
             System.out.println("Fine         : Rs." + fine);
         }
     }
-
     // ---------------- ACCIDENT CLASS ----------------
     static class Accident {
         int accidentId;
         String location;
         String date;
         String vehicleNo;
-
         Accident(int accidentId, String location, String date, String vehicleNo) {
             this.accidentId = accidentId;
             this.location = location;
             this.date = date;
             this.vehicleNo = vehicleNo;
         }
-
         void display() {
             System.out.println("--------------------------------");
             System.out.println("Accident ID : " + accidentId);
@@ -101,12 +85,9 @@ public class RoadSafetyManagement {
             System.out.println("Vehicle No  : " + vehicleNo);
         }
     }
-
     // ---------------- MAIN ----------------
     public static void main(String[] args) {
-
         int choice;
-
         do {
             System.out.println("\n========================================");
             System.out.println("   ROAD SAFETY MANAGEMENT SYSTEM");
@@ -124,96 +105,67 @@ public class RoadSafetyManagement {
             System.out.println("11. Report");
             System.out.println("12. Exit");
             System.out.print("Enter Choice : ");
-
             choice = sc.nextInt();
-
             switch (choice) {
-
                 case 1:
                     addDriver();
                     break;
-
                 case 2:
                     viewDrivers();
                     break;
-
                 case 3:
                     addVehicle();
                     break;
-
                 case 4:
                     viewVehicles();
                     break;
-
                 case 5:
                     addViolation();
                     break;
-
                 case 6:
                     viewViolations();
                     break;
-
                 case 7:
                     addAccident();
                     break;
-
                 case 8:
                     viewAccidents();
                     break;
-
                 case 9:
                     searchDriver();
                     break;
-
                 case 10:
                     searchVehicle();
                     break;
-
                 case 11:
                     report();
                     break;
-
                 case 12:
                     System.out.println("Thank You...");
                     break;
-
                 default:
                     System.out.println("Invalid Choice.");
             }
-
         } while (choice != 12);
     }
-
     // ---------------- DRIVER METHODS ----------------
-
     static void addDriver() {
-
         System.out.print("Driver ID : ");
         int id = sc.nextInt();
-
         sc.nextLine();
-
         System.out.print("Name : ");
         String name = sc.nextLine();
-
         System.out.print("Age : ");
         int age = sc.nextInt();
-
         sc.nextLine();
-
         System.out.print("License Number : ");
         String license = sc.nextLine();
-
         System.out.print("Phone : ");
         String phone = sc.nextLine();
-
         drivers.add(new Driver(id, name, age, license, phone));
-
         System.out.println("Driver Added Successfully.");
     }
-
     static void viewDrivers() {
-
         if (drivers.isEmpty()) {
             System.out.println("No Drivers Found.");
             return;
@@ -271,104 +223,70 @@ public class RoadSafetyManagement {
         for (Vehicle v : vehicles)
             v.display();
     }
-
     static void searchVehicle() {
-
         sc.nextLine();
-
         System.out.print("Enter Vehicle Number : ");
-        String number = sc.nextLine();
-
+      String number = sc.nextLine();
         boolean found = false;
-
         for (Vehicle v : vehicles) {
             if (v.vehicleNo.equalsIgnoreCase(number)) {
                 v.display();
                 found = true;
             }
         }
-
         if (!found)
             System.out.println("Vehicle Not Found.");
     }
-
     // ---------------- VIOLATION METHODS ----------------
-
     static void addViolation() {
 
         System.out.print("Violation ID : ");
         int id = sc.nextInt();
-
         System.out.print("Driver ID : ");
         int driverId = sc.nextInt();
-
         sc.nextLine();
-
         System.out.print("Violation Type : ");
         String type = sc.nextLine();
-
         System.out.print("Fine Amount : ");
         double fine = sc.nextDouble();
-
         violations.add(new Violation(id, driverId, type, fine));
-
         System.out.println("Violation Recorded.");
     }
-
     static void viewViolations() {
-
         if (violations.isEmpty()) {
             System.out.println("No Violations Found.");
             return;
         }
-
         for (Violation v : violations)
             v.display();
     }
-
     // ---------------- ACCIDENT METHODS ----------------
-
     static void addAccident() {
-
         System.out.print("Accident ID : ");
         int id = sc.nextInt();
-
         sc.nextLine();
-
         System.out.print("Location : ");
         String location = sc.nextLine();
-
         System.out.print("Date : ");
         String date = sc.nextLine();
-
         System.out.print("Vehicle Number : ");
         String vehicle = sc.nextLine();
-
         accidents.add(new Accident(id, location, date, vehicle));
-
         System.out.println("Accident Recorded Successfully.");
     }
-
     static void viewAccidents() {
-
         if (accidents.isEmpty()) {
             System.out.println("No Accident Records.");
             return;
         }
-
         for (Accident a : accidents)
             a.display();
     }
-
     // ---------------- REPORT ----------------
-
     static void report() {
-
         double totalFine = 0;
-
         for (Violation v : violations)
             totalFine += v.fine;
-
         System.out.println("\n========== REPORT ==========");
         System.out.println("Total Drivers     : " + drivers.size());
         System.out.println("Total Vehicles    : " + vehicles.size());
